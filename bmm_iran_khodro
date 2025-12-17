@@ -1,0 +1,41 @@
+strict digraph {
+	compound=true rankdir=LR
+	subgraph cluster_BMM {
+		color=lightgrey label="Business Motivation Model" style=filled
+		subgraph cluster_End {
+			color=white label="End (نتایج نهایی - چرا؟)" style=filled
+			vision [label="چشم‌انداز (Vision):
+تبدیل شدن به خودروساز پیشرو در منطقه خاورمیانه" shape=box]
+			goal [label="اهداف (Goals):
+۱. افزایش تیراژ تولید
+۲. کاهش زیان‌دهی
+۳. حفظ سهم بازار" shape=box]
+		}
+		subgraph cluster_Means {
+			color=white label="Means (ابزارها - چگونه؟)" style=filled
+			strategy [label="استراتژی (Strategy):
+- توسعه محصولات بر پلتفرم ملی
+- بهینه‌سازی زنجیره تامین" shape=box]
+			tactic [label="تاکتیک (Tactic):
+- اجرای پروژه تارا
+- توسعه موتور EF7
+- مذاکره با قطعه‌سازان" shape=box]
+		}
+		subgraph cluster_Influencers {
+			color=white label="Influencers (تأثیرگذارها - محرک‌ها)" style=filled
+			internal [label="تأثیرگذار داخلی:
+- نیاز به بقا
+- فشار سهامداران (دولت)" shape=box]
+			external [label="تأثیرگذار خارجی:
+- تحریم‌های بین‌المللی
+- تقاضای بالای بازار
+- قوانین قیمت‌گذاری دستوری
+- ورود رقبای چینی" shape=box]
+		}
+	}
+	internal -> goal [label="تأثیر می‌گذارد بر"]
+	external -> goal [label="تأثیر می‌گذارد بر"]
+	vision -> goal [style=dashed]
+	goal -> strategy [label="محقق می‌شود توسط"]
+	strategy -> tactic [label="اجرا می‌شود توسط"]
+}

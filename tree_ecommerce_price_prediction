@@ -1,0 +1,77 @@
+// درخت ارتباطی تجارت الکترونیک به پیش‌بینی قیمت
+strict digraph {
+	nodesep=0.8 rankdir=TB ranksep=1.2 splines=ortho
+	fontname=Tahoma fontsize=10
+	node [color="#A9A9A9" fillcolor="#ECECFF" fontname=Tahoma fontsize=10 shape=box style="rounded,filled"]
+	edge [arrowsize=0.7 color="#666666" fontname=Tahoma fontsize=8]
+	A -> B [label="شامل (has-a)
+اکوسیستم" color="#28A745" fontcolor="#28A745" style=solid]
+	subgraph cluster_layer1 {
+		color="#D3D3D3" fillcolor="#F5F5F5" label="لایه ۱: مفهوم کلان تجارت الکترونیک و اجزای اصلی" rank=same style="filled,rounded"
+		A [label="<b>تجارت الکترونیک</b><br/>(شروع)" color="#74A878" fillcolor="#A6E3A1" fontcolor=black fontweight=bold]
+		B [label="اکوسیستم داده و فرآیندهای مرتبط" color="#999999" fillcolor="#ECECFF"]
+	}
+	B -> C [label="شامل (has-a)
+داده‌های بزرگ" color="#28A745" fontcolor="#28A745" style=solid]
+	C -> C1 [label="شامل (has-a)" color="#28A745" fontcolor="#28A745" style=solid]
+	C -> C2 [label="شامل (has-a)" color="#28A745" fontcolor="#28A745" style=solid]
+	C -> C3 [label="شامل (has-a)" color="#28A745" fontcolor="#28A745" style=solid]
+	B -> D [label="شامل (has-a)
+فرآیندهای تحلیل" color="#28A745" fontcolor="#28A745" style=solid]
+	D -> D1 [label="شامل (has-a)" color="#28A745" fontcolor="#28A745" style=solid]
+	D1 -> D_ProcessedData [label="منجر به" color="#333333"]
+	D_ProcessedData -> C1 [label="ورودی برای تحلیل" color="#333333" style=dotted]
+	D_ProcessedData -> C2 [label="ورودی برای تحلیل" color="#333333" style=dotted]
+	D -> D2 [label="شامل (has-a)" color="#28A745" fontcolor="#28A745" style=solid]
+	C1 -> D2 [label="داده‌های ورودی" color="#333333"]
+	C2 -> D2 [label="داده‌های ورودی" color="#333333"]
+	C3 -> D2 [label="داده‌های ورودی" color="#333333"]
+	subgraph cluster_layer2 {
+		color="#D3D3D3" fillcolor="#F5F5F5" label="لایه ۲: ساختار داده‌ها و تحلیل‌های بنیادین" rank=same style="filled,rounded"
+		C [label="داده‌های بزرگ تجاری (Big Data)" color="#999999" fillcolor="#ECECFF"]
+		C1 [label="الف) داده‌های رفتار مشتری<br/>(الگوهای کلیک، سابقه خرید، نظرات)" color="#999999" fillcolor="#ECECFF"]
+		C2 [label="ب) داده‌های روندهای بازار<br/>(قیمت‌های تاریخی، حجم معاملات فصلی، شاخص‌های اقتصادی)" color="#999999" fillcolor="#ECECFF"]
+		C3 [label="ج) داده‌های عملیاتی و فروش<br/>(سطوح موجودی، داده‌های لجستیک، اطلاعات تراکنش)" color="#999999" fillcolor="#ECECFF"]
+		D [label="فرآیندهای تحلیل داده" color="#999999" fillcolor="#ECECFF"]
+		D1 [label="پردازش و آماده‌سازی داده‌ها<br/>(پاک‌سازی، تبدیل، یکپارچه‌سازی)" color="#999999" fillcolor="#ECECFF"]
+		D_ProcessedData [label="داده‌های پاک‌شده و ساختاریافته" color="#999999" fillcolor="#ECECFF"]
+		D2 [label="تحلیل‌های توصیفی و اکتشافی<br/>(برای درک اولیه داده‌ها و شناسایی الگوها)" color="#999999" fillcolor="#ECECFF"]
+	}
+	B -> E [label="شامل (has-a)
+تکنیک‌های هوشمندسازی" color="#28A745" fontcolor="#28A745" style=solid]
+	E -> E_AI [label="شامل (has-a)" color="#28A745" fontcolor="#28A745" style=solid]
+	E_AI -> ML [label="شامل (has-a)" color="#28A745" fontcolor="#28A745" style=solid]
+	ML -> Algo [label="شامل (has-a)" color="#28A745" fontcolor="#28A745" style=solid]
+	Algo -> Algo_Type [label="از جنس (is-a)" color="#5294E2" constraint=false fontcolor="#5294E2" style=dashed]
+	C1 -> Algo [label="داده‌های مشتری برای آموزش" color="#333333"]
+	C2 -> Algo [label="داده‌های بازار برای آموزش" color="#333333"]
+	D2 -> Algo [label="نتایج تحلیل‌های اولیه به عنوان ورودی/راهنما" color="#333333"]
+	Algo -> Models [label="منجر به ساخت" color="#333333"]
+	subgraph cluster_layer3 {
+		color="#D3D3D3" fillcolor="#F5F5F5" label="لایه ۳: هوشمندی مصنوعی و مدل‌سازی پیشرفته" rank=same style="filled,rounded"
+		E [label="مجموعه تکنیک‌های هوشمندسازی و مدل‌سازی" color="#999999" fillcolor="#ECECFF"]
+		E_AI [label="بخش هوش مصنوعی (AI)" color="#999999" fillcolor="#ECECFF"]
+		ML [label="زیرمجموعه یادگیری ماشین (ML)" color="#999999" fillcolor="#ECECFF"]
+		Algo [label="انواع الگوریتم‌های یادگیری ماشین بهینه‌سازی شده<br/>(رگرسیون، طبقه‌بندی، سری زمانی، شبکه‌های عصبی)" color="#999999" fillcolor="#ECECFF"]
+		Algo_Type [label="الگوریتم پیش‌بینی (مفهوم کلی)" color="#999999" fillcolor="#ECECFF" shape=ellipse]
+		Models [label="مدل‌های پیش‌بینی آموزش‌دیده و اعتبارسنجی‌شده" color="#999999" fillcolor="#ECECFF"]
+	}
+	Models -> PredictionGeneration [label="ورودی برای" color="#333333"]
+	PredictionGeneration -> DemandPrediction [label="خروجی آن شامل (has-a)" color="#28A745" fontcolor="#28A745" style=solid]
+	PredictionGeneration -> PricePrediction [label="خروجی اصلی آن شامل (has-a)" color="#28A745" fontcolor="#28A745" style=solid]
+	DemandPrediction -> PricePrediction [label="ورودی کلیدی و تاثیرگذار بر" color="#333333"]
+	PricePrediction -> Applications [label="مبنای" color="#333333"]
+	Applications -> App1 [label="شامل (has-a)" color="#28A745" fontcolor="#28A745" style=solid]
+	Applications -> App2 [label="شامل (has-a)" color="#28A745" fontcolor="#28A745" style=solid]
+	Applications -> App3 [label="شامل (has-a)" color="#28A745" fontcolor="#28A745" style=solid]
+	subgraph cluster_layer4 {
+		color="#D3D3D3" fillcolor="#F5F5F5" label="لایه ۴: خروجی‌های نهایی پیش‌بینی و کاربردهای استراتژیک" rank=same style="filled,rounded"
+		PredictionGeneration [label="فرآیند تولید پیش‌بینی‌های نهایی" color="#999999" fillcolor="#ECECFF"]
+		DemandPrediction [label="الف) پیش‌بینی دقیق تقاضا" color="#999999" fillcolor="#ECECFF"]
+		PricePrediction [label="<b>ب) پیش‌بینی قیمت</b><br/>(پایان)" color="#C05F7F" fillcolor="#F38BA8" fontcolor=black fontweight=bold]
+		Applications [label="مجموعه کاربردهای تجاری و تصمیم‌سازی" color="#999999" fillcolor="#ECECFF"]
+		App1 [label="بهینه‌سازی استراتژی‌های قیمت‌گذاری پویا" color="#999999" fillcolor="#ECECFF"]
+		App2 [label="مدیریت هوشمند موجودی و زنجیره تامین" color="#999999" fillcolor="#ECECFF"]
+		App3 [label="شخصی‌سازی پیشنهادات و بازاریابی هدفمند" color="#999999" fillcolor="#ECECFF"]
+	}
+}

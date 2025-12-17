@@ -1,0 +1,72 @@
+strict digraph BMM_Iran_Khodro {
+	compound=true rankdir=TB
+	nodesep=0.75 ranksep=1.0
+	subgraph cluster_BMM {
+		color=black fontsize=14 label="Business Motivation Model (IKCO)" style=dashed
+		subgraph cluster_top_row {
+			rank=same style=invis
+			subgraph cluster_Means {
+				color=lightgrey fontsize=12 label=Means style=filled
+				mission [label="Mission
+(خالی)" shape=box style=dashed]
+				coa [label="Course of Action" shape=box]
+				strategy [label="Strategy (راهبرد):
+- توسعه محصولات بر پلتفرم ملی
+- بهینه‌سازی زنجیره تامین" color=lightblue shape=box style=filled]
+				tactic [label="Tactic (تاکتیک):
+- اجرای پروژه تارا
+- توسعه موتور EF7
+- مذاکره با قطعه‌سازان" color=lightblue shape=box style=filled]
+				directive [label=Directive shape=box]
+				bp [label="Business Policy
+(خالی)" shape=box style=dashed]
+				br_bmm [label="Business Rule
+(خالی)" shape=box style=dashed]
+			}
+			subgraph cluster_End {
+				color=lightgrey fontsize=12 label=End style=filled
+				vision [label="Vision (چشم‌انداز):
+تبدیل شدن به خودروساز پیشرو در منطقه خاورمیانه" color=lightblue shape=box style=filled]
+				dr [label="Desired Result" shape=box]
+				goal [label="Goal (اهداف کلان):
+۱. افزایش تیراژ تولید
+۲. کاهش زیان‌دهی
+۳. حفظ سهم بازار" color=lightblue shape=box style=filled]
+				objective [label="Objective
+(خالی)" shape=box style=dashed]
+			}
+		}
+		subgraph cluster_bottom_row {
+			rank=same style=invis
+			subgraph cluster_Influencer {
+				color=lightgrey fontsize=12 label=Influencer style=filled
+				ext_inf [label="External Influencer (خارجی):
+- تحریم‌های بین‌المللی
+- تقاضای بالای بازار
+- قوانین قیمت‌گذاری دستوری
+- ورود رقبای چینی" color=lightyellow shape=box style=filled]
+				int_inf [label="Internal Influencer (داخلی):
+- نیاز به بقا
+- فشار سهامداران (دولت)" color=lightyellow shape=box style=filled]
+			}
+			subgraph cluster_Assessment {
+				color=lightgrey fontsize=12 label=Assessment style=filled
+				potential [label="...of Potential
+Impact of
+Influencer
+(خالی)" shape=box style=dashed]
+			}
+		}
+	}
+	ext_inf -> goal [label="اثر می‌گذارد بر"]
+	int_inf -> goal [label="اثر می‌گذارد بر"]
+	vision -> goal [label="الهام‌بخش" style=dashed]
+	goal -> strategy [label="محقق می‌شود توسط"]
+	strategy -> tactic [label="اجرا می‌شود توسط"]
+	tactic -> coa [style=invis]
+	strategy -> coa [style=invis]
+	goal -> dr [style=invis]
+	objective -> dr [style=invis]
+	bp -> directive [style=invis]
+	br_bmm -> directive [style=invis]
+}

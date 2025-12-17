@@ -1,0 +1,62 @@
+strict digraph BMM_Standard_Model {
+	compound=true rankdir=TB
+	nodesep=0.75 ranksep=1.0
+	subgraph cluster_BMM {
+		color=black fontsize=14 label="Business Motivation Model" style=dashed
+		subgraph cluster_top_row {
+			rank=same style=invis
+			subgraph cluster_Means {
+				color=lightgrey fontsize=12 label=Means style=filled
+				mission [label=Mission shape=box]
+				coa [label="Course of Action" shape=box]
+				strategy [label=Strategy shape=box]
+				tactic [label=Tactic shape=box]
+				directive [label=Directive shape=box]
+				bp [label="Business Policy" shape=box]
+				br_bmm [label="Business Rule" comment="BMM Business Rule" shape=box]
+			}
+			subgraph cluster_End {
+				color=lightgrey fontsize=12 label=End style=filled
+				vision [label=Vision shape=box]
+				dr [label="Desired Result" shape=box]
+				goal [label=Goal shape=box]
+				objective [label=Objective shape=box]
+			}
+		}
+		subgraph cluster_bottom_row {
+			rank=same style=invis
+			subgraph cluster_Influencer {
+				color=lightgrey fontsize=12 label=Influencer style=filled
+				ext_inf [label="External Influencer" shape=box]
+				int_inf [label="Internal Influencer" shape=box]
+			}
+			subgraph cluster_Assessment {
+				color=lightgrey fontsize=12 label=Assessment style=filled
+				potential [label="...of Potential
+Impact of
+Influencer" shape=box style=solid]
+			}
+		}
+	}
+	subgraph cluster_External {
+		fontsize=10 label="Referenced elements
+of business model,
+defined externally"
+		org_unit [label="Organization Unit" shape=box]
+		biz_proc [label="Business Process" shape=box]
+		br_ext [label="Business Rule" comment="External Business Rule" shape=box]
+	}
+	vocab [label="Common Business Vocabulary that supports the Business Motivation Model and other referenced
+elements of business models
+
+Recommended" fontsize=10 shape=box]
+	strategy -> goal
+	bp -> vision [lhead=cluster_End]
+	br_bmm -> vision [lhead=cluster_End]
+	goal -> potential [lhead=cluster_Assessment]
+	int_inf -> potential [lhead=cluster_Assessment ltail=cluster_Influencer]
+	br_bmm -> br_ext [minlen=2]
+	org_unit -> mission [dir=both lhead=cluster_Means ltail=cluster_External minlen=2 style=dashed]
+	biz_proc -> vocab [minlen=2 style=dashed]
+	br_ext -> vocab [minlen=2 style=dashed]
+}
